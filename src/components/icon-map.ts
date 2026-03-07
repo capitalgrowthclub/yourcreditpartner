@@ -5,6 +5,7 @@ import {
   Users,
   ClipboardList,
   GitBranchPlus,
+  Plug,
   type LucideIcon,
 } from "lucide-react";
 
@@ -15,4 +16,5 @@ export const iconMap: Record<string, LucideIcon> = {
   Users,
   ClipboardList,
   GitBranchPlus,
+  Plug,
 };

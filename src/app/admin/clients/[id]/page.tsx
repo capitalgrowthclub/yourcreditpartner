@@ -16,6 +16,8 @@ import {
   CreditCard,
   TrendingUp,
   User,
+  CheckCircle2,
+  Circle,
 } from "lucide-react";
 import { ClientNotes } from "@/components/client-notes";
 
@@ -251,6 +253,60 @@ export default async function AdminClientDetailPage({
               </div>
             </div>
           </Card>
+
+          {/* Integration Status */}
+          <Card padding="lg">
+            <h2 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-3">
+              Integration Status
+            </h2>
+            <div className="space-y-2">
+              {[
+                { label: "Payment", done: !!client.payment_completed_at, date: client.payment_completed_at },
+                { label: "GHL Sync", done: !!client.ghl_synced_at, date: client.ghl_synced_at },
+                { label: "CredOnIt Invite", done: !!client.credonit_invite_sent_at, date: client.credonit_invite_sent_at },
+                { label: "CredOnIt Signup", done: !!client.credonit_signup_completed_at, date: client.credonit_signup_completed_at },
+                { label: "Array Enrolled", done: !!client.array_customer_id, date: client.array_first_pull_at },
+                { label: "First Pull", done: !!client.array_first_pull_at, date: client.array_first_pull_at },
+                { label: "DisputeFox", done: !!client.disputefox_synced_at, date: client.disputefox_synced_at },
+              ].map((item) => (
+                <div key={item.label} className="flex items-center gap-2 text-sm">
+                  {item.done ? (
+                    <CheckCircle2 className="h-4 w-4 text-emerald shrink-0" />
+                  ) : (
+                    <Circle className="h-4 w-4 text-muted shrink-0" />
+                  )}
+                  <span className={item.done ? "text-foreground" : "text-muted"}>
+                    {item.label}
+                  </span>
+                  {item.done && item.date && (
+                    <span className="text-xs text-muted ml-auto">
+                      {formatDate(item.date)}
+                    </span>
+                  )}
+                </div>
+              ))}
+              {client.array_last_pull_at && (
+                <div className="pt-2 mt-2 border-t border-border text-xs text-muted">
+                  Last refresh: {formatDate(client.array_last_pull_at)}
+                </div>
+              )}
+            </div>
+          </Card>
+
+          {/* Subscription */}
+          {client.subscription_status !== "none" && (
+            <Card padding="lg">
+              <h2 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-3">
+                Subscription
+              </h2>
+              <p className="text-sm text-foreground capitalize">{client.subscription_status}</p>
+              {client.trial_end_date && client.subscription_status === "trial" && (
+                <p className="text-xs text-muted mt-1">
+                  Trial ends {formatDate(client.trial_end_date)}
+                </p>
+              )}
+            </Card>
+          )}
 
           {/* Status history timeline */}
           <Card padding="lg">
